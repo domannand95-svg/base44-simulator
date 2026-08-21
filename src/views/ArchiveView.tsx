@@ -27,16 +27,35 @@ export function ArchiveView() {
       }),
     });
     dispatch({ type: "EVENT_RECEIVED", event });
+    dispatch({ type: "ARTIFACT_SELECTED", artifactId: id });
   }
 
+  const count = state.artifacts.length;
+
   return (
-    <main>
-      <header><p className="eyebrow">CLASS 0 · OBSERVATION ONLY</p><h1>Archive</h1></header>
-      <FileDropzone onImport={importArtifact} />
-      <div className="archive-layout">
-        <section><h2>Observed material</h2><ArtifactGrid artifacts={state.artifacts} selectedId={state.selectedArtifactId} onSelect={(artifactId) => dispatch({ type: "ARTIFACT_SELECTED", artifactId })} /></section>
-        <MetadataInspector artifact={selected} />
-      </div>
-    </main>
+    <>
+      <a className="skip-link" href="#archive-main">Skip to archive</a>
+      <main id="archive-main">
+        <header>
+          <p className="eyebrow">Class 0 · Observation only</p>
+          <h1>Archive</h1>
+          <p className="archive-count" aria-live="polite">
+            {count === 0 ? "No artifacts observed yet." : `${count} artifact${count === 1 ? "" : "s"} observed.`}
+          </p>
+        </header>
+        <FileDropzone onImport={importArtifact} />
+        <div className="archive-layout">
+          <section aria-label="Observed material">
+            <h2>Observed material</h2>
+            <ArtifactGrid
+              artifacts={state.artifacts}
+              selectedId={state.selectedArtifactId}
+              onSelect={(artifactId) => dispatch({ type: "ARTIFACT_SELECTED", artifactId })}
+            />
+          </section>
+          <MetadataInspector artifact={selected} />
+        </div>
+      </main>
+    </>
   );
 }
