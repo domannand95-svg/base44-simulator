@@ -1,0 +1,23 @@
+:root { font-family: Inter, system-ui, sans-serif; color: #172019; background: #eef1ea; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 1100px; margin: auto; padding: 48px 24px; }
+h1 { margin: 0 0 28px; font-size: 3rem; }
+.eyebrow { color: #47624d; font-size: .75rem; font-weight: 700; letter-spacing: .14em; }
+.dropzone { display: grid; place-items: center; gap: 10px; min-height: 220px; padding: 28px; border: 2px dashed #829487; border-radius: 18px; background: #fafcf8; text-align: center; }
+.dropzone--active { border-color: #1f6840; background: #e4f0e7; }
+button { font: inherit; }
+.dropzone button { padding: 10px 18px; border: 0; border-radius: 999px; color: white; background: #235d3b; cursor: pointer; }
+.dropzone small { color: #667269; }
+.archive-layout { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; margin-top: 34px; }
+.artifact-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+.artifact-card { display: grid; gap: 7px; padding: 18px; border: 1px solid #cbd3cc; border-radius: 12px; background: white; text-align: left; cursor: pointer; }
+.artifact-card.selected { outline: 2px solid #286746; }
+.artifact-card span { color: #68736a; font-size: .82rem; }
+.artifact-card .state { color: #286746; font-weight: 700; }
+.inspector { min-width: 0; padding: 20px; border-radius: 12px; background: #172019; color: #f3f6f1; }
+.inspector h2 { margin-top: 0; }
+dt { margin-top: 13px; color: #aebcaf; font-size: .75rem; text-transform: uppercase; }
+dd { margin: 3px 0 0; }
+.hash { overflow-wrap: anywhere; font-family: ui-monospace, monospace; font-size: .78rem; }
+@media (max-width: 720px) { .archive-layout { grid-template-columns: 1fr; } }
