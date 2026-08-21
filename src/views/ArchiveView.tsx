@@ -37,8 +37,8 @@ export function ArchiveView() {
       <a className="skip-link" href="#archive-main">Skip to archive</a>
       <main id="archive-main">
         <header>
-          <p className="eyebrow">Class 0 · Observation only</p>
-          <h1>Archive</h1>
+          <p className="eyebrow">Solar Forge · Class 0</p>
+          <h1>Raw Archive</h1>
           <p className="archive-count" aria-live="polite">
             {count === 0 ? "No artifacts observed yet." : `${count} artifact${count === 1 ? "" : "s"} observed.`}
           </p>
