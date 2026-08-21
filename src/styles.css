@@ -145,6 +145,7 @@ h1 { margin: 6px 0 0; font-size: clamp(2.2rem, 5vw, 3rem); letter-spacing: -0.02
 }
 .artifact-card {
   display: grid;
+  width: 100%;
   gap: 6px;
   padding: 18px;
   border: 1px solid var(--line);

@@ -12,19 +12,19 @@ export function ArtifactGrid({ artifacts, selectedId, onSelect }: ArtifactGridPr
   return (
     <div className="artifact-grid" role="list" aria-label="Observed artifacts">
       {artifacts.map((artifact) => (
-        <button
-          type="button"
-          role="listitem"
-          className={artifact.id === selectedId ? "artifact-card selected" : "artifact-card"}
-          key={artifact.id}
-          aria-pressed={artifact.id === selectedId}
-          aria-label={`${artifact.name}, ${artifact.mimeType}, state ${artifact.state}`}
-          onClick={() => onSelect(artifact.id)}
-        >
-          <strong>{artifact.name}</strong>
-          <span>{artifact.mimeType}</span>
-          <span className="state">{artifact.state}</span>
-        </button>
+        <div role="listitem" key={artifact.id}>
+          <button
+            type="button"
+            className={artifact.id === selectedId ? "artifact-card selected" : "artifact-card"}
+            aria-pressed={artifact.id === selectedId}
+            aria-label={`${artifact.name}, ${artifact.mimeType}, state ${artifact.state}`}
+            onClick={() => onSelect(artifact.id)}
+          >
+            <strong>{artifact.name}</strong>
+            <span>{artifact.mimeType}</span>
+            <span className="state">{artifact.state}</span>
+          </button>
+        </div>
       ))}
     </div>
   );
